@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body {
+  @apply bg-ivory text-ink font-sans antialiased;
+  background-image:
+    radial-gradient(900px 500px at 85% -5%, rgba(147,51,234,.07), transparent 60%),
+    radial-gradient(800px 480px at -10% 10%, rgba(255,90,60,.06), transparent 55%),
+    radial-gradient(700px 500px at 50% 110%, rgba(37,99,235,.06), transparent 60%);
+  background-attachment: fixed;
+}
+::selection { background: #7C3AED; color: #fff; }
+.font-display { font-family: 'Fraunces', Georgia, serif; }
+
+/* editorial helpers */
+.eyebrow { @apply text-[11px] font-bold tracking-[0.22em] uppercase; }
+.h-display { @apply font-display font-semibold leading-[0.95] tracking-tight; }
+.card { @apply bg-paper border border-line rounded-3xl shadow-card; }
+.chip { @apply inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold; }
+.btn-primary { @apply inline-flex items-center gap-2 rounded-full bg-ink text-white px-6 py-3.5 text-sm font-bold shadow-lift hover:-translate-y-0.5 transition-all duration-300; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-full bg-white/80 border border-line px-6 py-3.5 text-sm font-bold hover:border-ink/30 hover:-translate-y-0.5 transition-all duration-300; }
+.input { @apply w-full rounded-2xl border border-line bg-white px-4 py-3.5 text-[15px] outline-none focus:border-violet2 focus:ring-4 focus:ring-violet2/10 transition; }
+
+/* animated perimeter dash */
+@keyframes dashmove { to { stroke-dashoffset: -48; } }
+.perimeter { stroke-dasharray: 7 9; animation: dashmove 2.4s linear infinite; }
+@keyframes floaty { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-8px) } }
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.floaty-slow { animation: floaty 7s ease-in-out infinite; }
+@keyframes pulse-soft { 0%,100% { opacity: 1 } 50% { opacity: .45 } }
+.pulse-soft { animation: pulse-soft 2s ease-in-out infinite; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.marquee-track { animation: marquee 28s linear infinite; }
+
+/* range */
+input[type=range] { -webkit-appearance: none; appearance: none; height: 6px; border-radius: 999px; background: linear-gradient(90deg,#7C3AED,#FF5A3C); outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 3px solid #18122E; box-shadow: 0 4px 12px rgba(0,0,0,.18); cursor: pointer; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #D8CFBE; border-radius: 999px; border: 3px solid #FFFBF3; }
+::-webkit-scrollbar-track { background: transparent; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
